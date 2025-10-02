@@ -1,0 +1,222 @@
+/* ------------------ NAVBAR GENERAL ------------------ */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: white;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  z-index: 1000;
+  font-family: sans-serif;
+  padding: 10px 20px;
+}
+
+/* Contenedor */
+.navbar-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap; /* permite que los items bajen si no caben */
+  gap: 20px;
+}
+
+/* IZQUIERDA */
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+   
+}
+
+.logo-text {
+  background-color: #003366;
+  color: white;
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 1.2rem;
+   text-decoration: none;
+}
+
+.brand-name {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+/* CENTRO */
+.navbar-center {
+  display: flex;
+  gap: 20px;
+  flex: 1;
+  justify-content: center;
+  flex-wrap: wrap; /* permite bajar los links si no hay espacio */
+  transition: max-height 0.3s ease, opacity 0.3s ease;
+  max-height: 1000px; /* valor grande para desktop */
+  opacity: 1;
+}
+
+.navbar-center a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+
+.navbar-center a:hover {
+  color: #003366;
+}
+
+/* DERECHA */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  white-space: nowrap;
+}
+
+.phone {
+  font-weight: bold;
+}
+
+.btn-reservas, .btn-logout {
+  padding: 6px 14px;
+  border: none;
+  background-color: #003366;
+  color: white;
+  cursor: pointer;
+  border-radius: 4px;
+  font-weight: bold;
+}
+
+.btn-reservas:hover, .btn-logout:hover {
+  background-color: #002244;
+}
+
+/* BOTÓN HAMBURGUESA */
+.menu-btn {
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 12px;
+}
+
+.menu-btn span {
+  width: 35px;
+  height: 4px;
+  background-color: #003366;
+  border-radius: 2px;
+  transition: 0.3s;
+}
+
+.menu-btn.open span:nth-child(1) {
+  transform: rotate(45deg) translate(7px, 7px);
+}
+.menu-btn.open span:nth-child(2) {
+  opacity: 0;
+}
+.menu-btn.open span:nth-child(3) {
+  transform: rotate(-45deg) translate(7px, -7px);
+}
+
+/* ------------------ RESPONSIVO ------------------ */
+
+/* Celulares: hasta 767px */
+@media (max-width: 767px) {
+  .navbar-container {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .navbar-center {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    background: white;
+    padding: 15px 0;
+    gap: 15px;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+  }
+
+  .navbar-center.show {
+    display: flex;
+    max-height: 500px; /* altura suficiente para todos los links */
+    opacity: 1;
+  }
+
+  .menu-btn {
+    display: flex;
+  }
+
+  .logo-text {
+    font-size: 1rem;
+    padding: 5px 10px;
+  }
+
+  .brand-name {
+    font-size: 1rem;
+  }
+
+  .phone {
+    font-size: 0.9rem;
+  }
+
+  .btn-reservas {
+    padding: 6px 12px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Tablets / iPads: 768px a 1024px */
+@media (min-width: 768px) and (max-width: 1024px) {
+  .navbar-center {
+    display: none;          /* ocultos por defecto */
+    flex-direction: column; /* columna al desplegar */
+    align-items: center;
+    width: 100%;
+    background: white;
+    padding: 15px 0;
+    gap: 15px;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+  }
+
+  .navbar-center.show {
+    display: flex;
+    max-height: 500px; /* suficiente para todos los links */
+    opacity: 1;
+  }
+
+  .menu-btn {
+    display: flex;
+    padding: 14px; /* más grande para tablets */
+  }
+
+  .navbar-right {
+    gap: 10px;
+  }
+}
+
+/* Desktop (desde 1025px) */
+@media (min-width: 1025px) {
+  .navbar-center {
+    display: flex !important;
+    flex-direction: row;
+    justify-content: center;
+    flex-wrap: nowrap;
+    max-height: 1000px;
+    opacity: 1;
+  }
+
+  .menu-btn {
+    display: none;
+  }
+}

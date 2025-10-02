@@ -1,0 +1,99 @@
+/* src/styles/BuscadorAutos.css */
+
+/* Contenedor del buscador */
+.buscador-autos {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 20px; /* separa del texto principal */
+  padding: 0 10px; /* margen interno en móviles */
+}
+
+/* Formulario */
+.buscador-form {
+  display: flex;
+  flex-wrap: wrap; /* permite que los inputs bajen de fila en pantallas chicas */
+  gap: 15px;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.9); /* fondo semitransparente sobre la imagen */
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 900px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Cada grupo de input + label */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 200px;
+  flex: 1;
+}
+
+.form-group label {
+  font-weight: 500;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.form-group input {
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+/* Botón de buscar */
+.buscador-form button {
+  padding: 12px 25px;
+  background-color: #003366;
+  color: white;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  flex-shrink: 0; /* que no se achique */
+  transition: background 0.3s;
+}
+
+.buscador-form button:hover {
+  background-color: #002244;
+}
+
+/* ========================= */
+/* Responsive por tamaños */
+/* ========================= */
+
+/* Tablets medianos y pequeños */
+@media (max-width: 1024px) {
+  .buscador-form {
+    max-width: 700px;
+    gap: 12px;
+    padding: 18px;
+  }
+}
+
+/* Tablets chicas / celulares grandes */
+@media (max-width: 768px) {
+  .form-group {
+    min-width: 100%; /* inputs ocupan toda la fila */
+  }
+  .buscador-form {
+    padding: 15px;
+    gap: 10px;
+  }
+}
+
+/* Celulares muy pequeños */
+@media (max-width: 480px) {
+  .home-banner {
+    padding: 0 10px; /* que no se salga del borde de la pantalla */
+  }
+  .buscador-form {
+    padding: 10px;
+    gap: 8px;
+  }
+  .buscador-form button {
+    width: 100%; /* el botón ocupa toda la fila */
+  }
+}
