@@ -2,6 +2,8 @@ import fotoFondo from "../assets/photo-1616549972169-0a0d961c9905.avif";
 import BuscadorAutos from "../components/BuscadorAutos";
 import "../styles/HomePage.css";
 import { Helmet } from "react-helmet";
+import FlotaAutos from "../components/FlotaAutos";
+
 
 export default function HomePage() {
   return (
@@ -32,8 +34,9 @@ export default function HomePage() {
 
       {/* Secciones futuras */}
       <section id="flota" className="placeholder-section">
-        <h2>Nuestra Flota</h2>
+        <FlotaAutos />
       </section>
+
 
       <section id="servicios" className="placeholder-section">
         <h2>Servicios</h2>
