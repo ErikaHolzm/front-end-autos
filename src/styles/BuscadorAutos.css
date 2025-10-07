@@ -3,23 +3,25 @@
 /* Contenedor del buscador */
 .buscador-autos {
   width: 100%;
+  max-width: 900px; /* igual que en tu form */
   display: flex;
   justify-content: center;
-  margin-top: 20px; /* separa del texto principal */
-  padding: 0 10px; /* margen interno en móviles */
+  margin-top: 1rem; /* espacio entre texto y buscador */
+  padding: 0 10px;
+  box-sizing: border-box;
 }
 
 /* Formulario */
 .buscador-form {
   display: flex;
-  flex-wrap: wrap; /* permite que los inputs bajen de fila en pantallas chicas */
+  flex-wrap: wrap;
   gap: 15px;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.9); /* fondo semitransparente sobre la imagen */
+  background: rgba(255, 255, 255, 0.9);
   padding: 20px;
   border-radius: 10px;
-  max-width: 900px;
-  box-shadow: 0 4px 10px rgba(197, 8, 8, 0.1);
+  max-width: 100%;
+  box-sizing: border-box;
 }
 
 /* Cada grupo de input + label */

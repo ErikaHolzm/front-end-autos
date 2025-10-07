@@ -32,11 +32,11 @@ export default function Navbar() {
 
         {/* CENTRO */}
         <nav className={`navbar-center ${menuOpen ? "show" : ""}`}>
-          <Link to="/" className="nav-link" onClick={() => setMenuOpen(false)}>Inicio</Link>
-          <Link to="/flota" className="nav-link" onClick={() => setMenuOpen(false)}>Nuestra Flota</Link>
-          <Link to="/servicios" className="nav-link" onClick={() => setMenuOpen(false)}>Servicios</Link>
-          <Link to="/testimonios" className="nav-link" onClick={() => setMenuOpen(false)}>Testimonios</Link>
-          <Link to="/contacto" className="nav-link" onClick={() => setMenuOpen(false)}>Contacto</Link>
+          <a href="/" className="nav-link" onClick={() => setMenuOpen(false)}>Inicio</a>
+          <a href="#flota" className="nav-link" onClick={() => setMenuOpen(false)}>Nuestra Flota</a>
+          <a href="#servicios" className="nav-link" onClick={() => setMenuOpen(false)}>Servicios</a>
+          <a href="#testimonios" className="nav-link" onClick={() => setMenuOpen(false)}>Testimonios</a>
+          <a href="#contacto" className="nav-link" onClick={() => setMenuOpen(false)}>Contacto</a>
 
           {!user && (
             <Link to="/login" className="nav-link" onClick={() => setMenuOpen(false)}>Login</Link>
@@ -50,7 +50,8 @@ export default function Navbar() {
               </button>
             </>
           )}
-        </nav>
+      </nav>
+
 
         {/* DERECHA */}
         <div className="navbar-right">

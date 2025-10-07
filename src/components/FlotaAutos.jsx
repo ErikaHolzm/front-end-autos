@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import ReservaCard from "./ReservaCard";
+import "../styles/FlotaAutos.css"; // asegúrate de tener este archivo o el CSS en tu App.css
 
 export default function FlotaAuto() {
   const [autos, setAutos] = useState([]);
@@ -17,9 +18,10 @@ export default function FlotaAuto() {
   }, []);
 
   return (
-    <div>
-      <h2>Nuestra Flota</h2>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "1rem" }}>
+    <section className="flota-section" aria-labelledby="titulo-flota">
+      <h2 id="titulo-flota">Nuestra Flota Premium</h2>
+      <p id="parrafo-flota">Vehículos modernos y bien mantenidos para cada necesidad y presupuesto</p>
+      <div className="flota-container">
         {autos.map(auto => (
           <ReservaCard 
             key={auto.id}
@@ -29,9 +31,13 @@ export default function FlotaAuto() {
             precio={auto.precio}
             imagen={auto.imagen_url}
             disponible={auto.disponible}
+            pasajeros={5}
+            maletas={3}
+            automatico={true}
+            combustible="Híbrido"
           />
         ))}
       </div>
-    </div>
+    </section>
   );
 }

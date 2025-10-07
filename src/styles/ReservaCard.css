@@ -1,52 +1,87 @@
+/* Contenedor de características */
+.reserva-card .caracteristicas {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  margin: 0.5rem 0 1rem 0;
+  list-style: none; /* elimina viñetas */
+  padding: 0;
+  text-align: center;
+  font-size: 0.95rem;
+  color: #444;
+}
+
+/* Cada característica */
+.reserva-card .caracteristica {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
 /* Tarjeta individual del auto */
 .reserva-card {
-  border: 1px solid #ccc;
-  border-radius: 8px;
-  padding: 1rem;
-  width: 200px;
+  min-height: 480px; /* en lugar de height fijo */
+  width: 400px;
   display: flex;
   flex-direction: column;
   align-items: center;
   background-color: #fff;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
-  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  padding-top: 1.5rem;
+  padding-bottom: 1rem;
+  overflow: hidden;
+  border-radius: 10px;
 }
 
+
+/* Hover solo cambia sombra, no mueve toda la tarjeta */
 .reserva-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 6px 12px rgba(0,0,0,0.2);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
 }
 
+/* Imagen con efecto zoom al pasar mouse */
 .reserva-card img {
   width: 100%;
-  height: 120px;
-  border-radius: 6px;
+  height: 220px;
+ 
   object-fit: cover;
+  margin-bottom: 1rem;
+  transition: transform 0.15s ease-in-out; /* animación suave */
 }
 
+.reserva-card:hover img {
+  transform: scale(1.05); /* imagen se agranda al hover */
+}
+
+/* Título centrado y más visible */
 .reserva-card h3 {
-  margin: 0.5rem 0 0.2rem 0;
-  font-size: 1.1rem;
+  margin: 0 0 0.5rem 0;
+  font-size: 1.4rem;
+  font-weight: 600;
   text-align: center;
   color: #222;
 }
 
+/* Detalles del auto */
 .reserva-card p {
-  margin: 0.2rem 0;
+  margin: 0.3rem 0;
   text-align: center;
-  font-size: 0.95rem;
+  font-size: 1rem;
   color: #555;
 }
 
+/* Botón al final, siempre abajo */
 .reserva-card button {
-  margin-top: 0.5rem;
-  padding: 0.4rem 0.8rem;
+  margin-top: auto;
+  padding: 0.6rem 1.2rem;
   border: none;
-  border-radius: 4px;
-  background-color: #0077cc;
+  border-radius: 6px;
+  background-color: #003366;
   color: #fff;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: background-color 0.3s;
 }
 
 .reserva-card button:disabled {
@@ -58,8 +93,14 @@
   background-color: #005fa3;
 }
 
- @media (max-width: 600px) {
+/* Responsivo */
+@media (max-width: 768px) {
   .reserva-card {
-    width: 100%;
+    width: 90%;
+    height: auto;
+  }
+  
+  .reserva-card img {
+    height: 200px;
   }
 }

@@ -18,7 +18,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap; /* permite que los items bajen si no caben */
+  flex-wrap: wrap;
   gap: 20px;
 }
 
@@ -27,7 +27,6 @@
   display: flex;
   align-items: center;
   gap: 10px;
-   
 }
 
 .logo-text {
@@ -37,7 +36,7 @@
   padding: 5px 10px;
   border-radius: 5px;
   font-size: 1.2rem;
-   text-decoration: none;
+  text-decoration: none;
 }
 
 .brand-name {
@@ -51,10 +50,8 @@
   gap: 20px;
   flex: 1;
   justify-content: center;
-  flex-wrap: wrap; /* permite bajar los links si no hay espacio */
+  flex-wrap: wrap;
   transition: max-height 0.3s ease, opacity 0.3s ease;
-  max-height: 1000px; /* valor grande para desktop */
-  opacity: 1;
 }
 
 .navbar-center a {
@@ -123,62 +120,14 @@
 }
 
 /* ------------------ RESPONSIVO ------------------ */
+html {
+  scroll-behavior: smooth; /* scroll suave para links internos */
+}
 
-/* Celulares: hasta 767px */
-@media (max-width: 767px) {
-  .navbar-container {
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 10px;
-  }
-
+@media (max-width: 1024px) {
   .navbar-center {
     display: none;
     flex-direction: column;
-    align-items: center;
-    width: 100%;
-    background: white;
-    padding: 15px 0;
-    gap: 15px;
-    max-height: 0;
-    overflow: hidden;
-    opacity: 0;
-  }
-
-  .navbar-center.show {
-    display: flex;
-    max-height: 500px; /* altura suficiente para todos los links */
-    opacity: 1;
-  }
-
-  .menu-btn {
-    display: flex;
-  }
-
-  .logo-text {
-    font-size: 1rem;
-    padding: 5px 10px;
-  }
-
-  .brand-name {
-    font-size: 1rem;
-  }
-
-  .phone {
-    font-size: 0.9rem;
-  }
-
-  .btn-reservas {
-    padding: 6px 12px;
-    font-size: 0.9rem;
-  }
-}
-
-/* Tablets / iPads: 768px a 1024px */
-@media (min-width: 768px) and (max-width: 1024px) {
-  .navbar-center {
-    display: none;          /* ocultos por defecto */
-    flex-direction: column; /* columna al desplegar */
     align-items: center;
     width: 100%;
     background: white;
@@ -197,22 +146,37 @@
 
   .menu-btn {
     display: flex;
-    padding: 14px; /* más grande para tablets */
+  }
+}
+
+/* Ajustes específicos para móviles */
+@media (max-width: 767px) {
+  .navbar-container {
+    gap: 10px;
   }
 
-  .navbar-right {
-    gap: 10px;
+  .logo-text, .brand-name {
+    font-size: 1rem;
+  }
+
+  .phone {
+    font-size: 0.9rem;
+  }
+
+  .btn-reservas {
+    padding: 6px 12px;
+    font-size: 0.9rem;
   }
 }
 
 /* Desktop (desde 1025px) */
 @media (min-width: 1025px) {
   .navbar-center {
-    display: flex !important;
+    display: flex ;
     flex-direction: row;
     justify-content: center;
     flex-wrap: nowrap;
-    max-height: 1000px;
+    max-height: none;
     opacity: 1;
   }
 
@@ -220,3 +184,4 @@
     display: none;
   }
 }
+
