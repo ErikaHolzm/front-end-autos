@@ -54,7 +54,10 @@
 }
 
 /* Botón de buscar */
+/* Botón de buscar siempre debajo */
 .buscador-form button {
+  width: 100%;        /* ocupa toda la fila */
+  margin-top: 10px;   /* espacio arriba del botón */
   padding: 12px 25px;
   background-color: #003366;
   color: white;
@@ -62,9 +65,10 @@
   border: none;
   border-radius: 5px;
   cursor: pointer;
-  flex-shrink: 0; /* que no se achique */
+  flex-shrink: 0;     /* que no se achique */
   transition: background 0.3s;
 }
+
 
 .buscador-form button:hover {
   background-color: #002244;
