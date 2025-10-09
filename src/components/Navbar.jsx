@@ -13,15 +13,13 @@ export default function Navbar() {
 
         {/* IZQUIERDA */}
         <div className="navbar-left">
-            <Link to="/" className="logo-text">
-                AR
-            </Link>
-            <span className="brand-name">Auto Rent</span>
+          <Link to="/" className="logo-text">AR</Link>
+          <span className="brand-name">Auto Rent</span>
         </div>
 
         {/* BOTÓN HAMBURGUESA */}
-        <button 
-          className={`menu-btn ${menuOpen ? "open" : ""}`} 
+        <button
+          className={`menu-btn ${menuOpen ? "open" : ""}`}
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Abrir menú"
         >
@@ -45,20 +43,30 @@ export default function Navbar() {
           {user && (
             <>
               <Link to="/dashboard" className="nav-link" onClick={() => setMenuOpen(false)}>Dashboard</Link>
-              <button onClick={() => { logout(); setMenuOpen(false); }} className="btn-logout">
+              <button
+                onClick={() => { logout(); setMenuOpen(false); }}
+                className="btn-logout"
+              >
                 Cerrar sesión
               </button>
             </>
           )}
-      </nav>
 
+          {/* SOLO visible en móviles */}
+          <div className="navbar-mobile-extra">
+            <span className="phone">📞 +598 123 456 789</span>
+            <button className="btn-reservas">Reservas</button>
+          </div>
+        </nav>
 
-        {/* DERECHA */}
+        {/* DERECHA - solo visible en desktop */}
         <div className="navbar-right">
           <span className="phone">📞 +598 123 456 789</span>
           <button className="btn-reservas">Reservas</button>
         </div>
+
       </div>
     </header>
   );
 }
+
