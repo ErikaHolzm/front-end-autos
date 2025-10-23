@@ -82,9 +82,94 @@
   padding: 1rem;
   margin: 0;
 }
+.reservas-section {
+  height: 50vh; /* altura base para escritorio */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #003366;
+  text-align: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.reservas-content h1 {
+  font-size: 2rem;
+  margin-bottom: 15px;
+  font-weight: bold;
+  color: white;
+}
+
+.reservas-content p {
+  font-size: 1.1rem;
+  margin-bottom: 25px;
+  color: white;
+}
+
+.reservas-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap; /* permite que los botones bajen si no hay espacio */
+}
+
+.reservas-buttons a {
+  padding: 12px 25px;
+  margin: 0 10px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color 0.3s;
+    
+}
+
+.btn-reservar {
+  background-color: white;
+  color: #000000;
+}
+
+.btn-reservar:hover {
+  background-color: #b9b9b9;
+}
+
+.btn-ofertas {
+  background-color: transparent;
+  border: 1px solid;
+  color: white;
+   
+}
+
+.btn-ofertas:hover {
+  background-color: white;
+  color: #0056b3;
+}
+
 
 /* Responsive */
 @media (max-width: 768px) {
+  .reservas-section {
+    height: auto; /* altura automática según contenido */
+    padding: 40px 20px;
+  }
+
+  .reservas-content h1 {
+    font-size: 1.7rem;
+  }
+
+  .reservas-content p {
+    font-size: 1rem;
+    margin-bottom: 20px;
+  }
+
+  .reservas-buttons {
+    flex-direction: column; /* apila los botones */
+    gap: 15px;
+  }
+
+  .reservas-buttons a {
+    width: 80%; /* botones más grandes y fáciles de tocar */
+    padding: 12px 0;
+    margin: 0 auto;
+  }
   .home-text h1 {
     font-size: 2rem;
     margin-top: 10rem;
@@ -98,6 +183,17 @@
 }
 
 @media (max-width: 480px) {
+  .reservas-content h1 {
+    font-size: 1.5rem;
+  }
+
+  .reservas-content p {
+    font-size: 0.95rem;
+  }
+
+  .reservas-buttons a {
+    width: 90%;
+  }
   .home-text h1 {
     font-size: 1.5rem;
     margin-top: 8rem;

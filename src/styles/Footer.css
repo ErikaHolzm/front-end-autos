@@ -1,0 +1,183 @@
+/* Footer principal */
+.footer {
+  background-color: #ffffff; /* fondo blanco */
+  color: #111827; /* texto negro por defecto */
+  padding: 6rem 1rem 3rem 1rem;
+  font-size: 0.9rem;
+  box-sizing: border-box;
+}
+
+/* Contenedor interno */
+.footer-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  gap: 2rem;
+  min-height: 250px;
+}
+
+/* Logo con “icono” como navbar */
+.footer-logo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer-logo h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.footer-logo .logo-icon {
+  background-color: #003366;
+  color: white; /* el icono AR sigue blanco */
+  font-weight: bold;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 1.2rem;
+  display: inline-block;
+  text-align: center;
+}
+
+.footer-logo .brand-name {
+  font-size: 1.5rem;
+  color: #111827; /* negro */
+  font-weight: bold;
+}
+
+.footer-logo p {
+  margin: 0.3rem 0;
+  font-size: 0.95rem;
+  color: #374151; /* gris oscuro */
+}
+
+/* Iconos de redes justo debajo del texto */
+.footer-socials {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.footer-socials a {
+  color: #003366; 
+  font-size: 2rem;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.footer-socials a:hover {
+  color: #2563eb;
+  transform: translateY(-2px);
+}
+
+/* Enlaces rápidos */
+.footer-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.footer-links h3 {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+  color: #111827; /* negro */
+}
+
+.footer-links ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links li {
+  margin-bottom: 0.3rem;
+}
+
+.footer-links a {
+  color: #111827; /* negro */
+  text-decoration: none;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.footer-links a:hover {
+  color: #2563eb;
+  transform: translateY(-2px);
+}
+
+/* Contacto */
+.footer-contacto {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem; /* más espacio entre título y párrafos */
+}
+
+.footer-contacto h3 {
+  font-size: 1rem;
+  color: #111827; /* negro */
+  margin-bottom: 0.5rem; /* separa del primer párrafo */
+}
+
+.footer-contacto p,
+.footer-contacto a {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem; /* espacio entre icono y texto */
+  margin: 0;
+  color: #111827; /* negro */
+  text-decoration: none;
+  transition: color 0.3s, transform 0.3s;
+  cursor: default;
+}
+
+ 
+
+.contacto-icono {
+  color: #003366; /* azul oscuro */
+  font-size: 1.2rem;
+}
+
+/* Separador y copyright */
+.footer-copy {
+  margin-top: 2rem;
+  text-align: center;
+  border-top: 1px solid #d1d5db; /* gris claro */
+  padding-top: 1rem;
+  font-size: 0.8rem;
+  color: #6b7280; /* gris oscuro */
+  width: 50%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 2rem;
+  }
+
+  .footer-links,
+  .footer-contacto {
+    align-items: center;
+  }
+
+  .footer-links li {
+    margin: 0.2rem 0;
+  }
+
+  .footer-socials {
+    justify-content: center;
+  }
+
+  .footer-logo h2 {
+    justify-content: center;
+  }
+}
+
+

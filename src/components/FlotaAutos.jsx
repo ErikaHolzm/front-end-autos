@@ -25,6 +25,7 @@ export default function FlotaAuto() {
         {autos.map(auto => (
           <ReservaCard 
             key={auto.id}
+            id={auto.id}
             marca={auto.marca}
             modelo={auto.modelo}
             ano={auto.ano}

@@ -4,6 +4,8 @@ import Footer from "./components/Footer";
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
 import Dashboard from "./components/Dashboard";
+import AutoDetalle from "./components/AutoDetalle";
+import Checkout from "./pages/Checkout";
 import { useUser } from "./contexts/UserContext";
 
 function App() {
@@ -16,10 +18,8 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/login" element={<LoginPage />} />
         {user && <Route path="/dashboard" element={<Dashboard />} />}
-        <Route path="/nuestraFlota" element={<LoginPage />} />
-        <Route path="/servicios" element={<LoginPage />} />
-        <Route path="/testimonios" element={<LoginPage />} />
-        <Route path="/contacto" element={<LoginPage />} />
+        <Route path="/auto/:id" element={<AutoDetalle />} />
+        <Route path="/checkout/:id" element={<Checkout />} /> 
       </Routes>
       <Footer />
     </>

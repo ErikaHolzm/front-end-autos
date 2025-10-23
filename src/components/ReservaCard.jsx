@@ -1,8 +1,10 @@
 import "../styles/ReservaCard.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faUserFriends, faSuitcaseRolling, faGear, faGasPump } from "@fortawesome/free-solid-svg-icons";
+import { Link } from "react-router-dom";
 
-export default function ReservaCard({ marca, modelo, ano, precio, imagen, disponible, pasajeros, maletas, automatico, combustible }) {
+
+export default function ReservaCard({ id, marca, modelo, ano, precio, imagen, disponible, pasajeros, maletas, automatico, combustible }) {
   const imagenDefault = "https://via.placeholder.com/200x120?text=Auto";
 
   return (
@@ -43,6 +45,11 @@ export default function ReservaCard({ marca, modelo, ano, precio, imagen, dispon
       >
         {disponible === 0 ? "No disponible" : "Disponible"}
       </button>
+
+        {/* Botón para ir a detalle */}
+      <Link to={`/auto/${id}`}>
+        <button>Ver Detalle</button>
+      </Link>
     </article>
   );
 }

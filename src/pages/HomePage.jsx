@@ -3,6 +3,8 @@ import BuscadorAutos from "../components/BuscadorAutos";
 import "../styles/HomePage.css";
 import { Helmet } from "react-helmet";
 import FlotaAutos from "../components/FlotaAutos";
+import Servicios from "../components/Servicios";
+import Testimonios from "../components/Testimonios";
 
 export default function HomePage() {
   return (
@@ -42,15 +44,25 @@ export default function HomePage() {
       </section>
 
       <section id="servicios" className="placeholder-section">
-        <h2>Servicios</h2>
+        <Servicios />
       </section>
 
       <section id="testimonios" className="placeholder-section">
-        <h2>Testimonios</h2>
+        <Testimonios />
       </section>
 
-      <section id="contacto" className="placeholder-section">
-        <h2>Contacto</h2>
+      <section id="reservas" className="reservas-section">
+        <div className="reservas-content">
+          <h1>¿Listo Para Tu Próxima Aventura?</h1>
+          <p>
+            Reserva ahora y obtén un <strong>15% de descuento</strong> en tu primer alquiler. 
+            Oferta válida para <strong>nuevos clientes</strong>.
+          </p>
+          <div className="reservas-buttons">
+            <a href="#flota" className="btn-reservar">Reservar Ahora</a>
+            <a href="/ofertas" className="btn-ofertas">Ver Ofertas Especiales</a>
+          </div>
+        </div>
       </section>
     </>
   );
