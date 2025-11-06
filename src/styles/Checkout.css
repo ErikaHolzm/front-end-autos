@@ -1,29 +1,47 @@
-.checkout-container {
-  max-width: 900px;
-  margin: 5rem auto;
-  padding: 2rem;
-  background-color: #f0eded;
-  border-radius: 12px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-
+/* Fondo igual que en Dashboard y AutoDetalle */
+.checkout-fondo {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #eef2f3, #d9e2ec);
   display: flex;
-  flex-direction: column;
   justify-content: center;
   align-items: center;
+  padding: 3rem;
+   margin-top: 2rem;
 }
+
+/* Tarjeta del formulario */
+.checkout-container {
+  background-color: #f0eded;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  padding: 2rem;
+  max-width: 600px;
+  width: 100%;
+  text-align: center;
+  
+   
+}
+
+
 
 .checkout-container h1 {
   font-size: 2rem;
-  margin-bottom: 20px;
-  color: #333;
-  text-align: center;
+  margin-bottom: 30px;
+  color: #003366;
 }
 
+.checkout-container p {
+  color: #444;
+  margin-bottom: 20px;
+}
+
+/* Formulario */
 .checkout-container form {
-  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 15px;
+  text-align: left;
+  
 }
 
 .checkout-container label {
@@ -32,8 +50,7 @@
 }
 
 .checkout-container input,
-.checkout-container select,
-.checkout-container textarea {
+.checkout-container select {
   padding: 10px 15px;
   border-radius: 6px;
   border: 1px solid #ccc;
@@ -42,53 +59,110 @@
   box-sizing: border-box;
 }
 
-.checkout-container textarea {
-  resize: vertical;
-}
-
-/* 🔹 Cambié .btn-reservar por .btn-checkout */
-.checkout-container .btn-checkout {
+/* Botón */
+.btn-checkout {
   display: inline-block;
   padding: 12px 25px;
   margin-top: 20px;
-  border-radius: 6px;
+  border-radius: 8px;
   background-color: #003366;
   color: white;
   font-weight: bold;
   text-decoration: none;
   text-align: center;
-  transition: background-color 0.3s;
+  transition: 0.3s;
   cursor: pointer;
   border: none;
 }
 
-.checkout-container .btn-checkout:hover {
+.btn-checkout:hover {
   background-color: #002244;
 }
-
-/* Responsive */
-@media (max-width: 768px) {
-  .checkout-container {
-    padding: 15px;
-    margin: 2rem 1rem;
-  }
-
-  .checkout-container h1 {
-    font-size: 1.6rem;
-  }
-
-  .checkout-container .btn-checkout {
-    width: 80%;
-  }
+.auto-resumen {
+  text-align: center;
+  margin-bottom: 1.5rem;
 }
 
-@media (max-width: 480px) {
+.auto-imagen {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.checkout-mensaje {
+  margin-top: 1rem;
+  font-weight: bold;
+  color: #d9534f;
+  text-align: center;
+}
+
+.cargando {
+  text-align: center;
+  margin-top: 2rem;
+  font-size: 1.2rem;
+}
+
+/* 🔹 Móviles (hasta 600px) */
+@media (max-width: 600px) {
+  .checkout-container {
+    padding: 1.2rem;
+    margin: 1.5rem 1rem;
+  }
+
   .checkout-container h1 {
     font-size: 1.4rem;
   }
 
-  .checkout-container .btn-checkout {
+  .btn-checkout {
     width: 100%;
-    padding: 10px;
+    padding: 12px;
+    font-size: 1rem;
   }
+}
+
+/* 🔹 Tablets (iPad Mini, Air, Pro, Surface Go, etc.) */
+@media (min-width: 601px) and (max-width: 1024px) {
+  .checkout-container {
+    max-width: 800px;
+    margin: 3rem auto;
+    padding: 2rem;
+  }
+
+  .checkout-container h1 {
+    font-size: 1.8rem;
+  }
+
+  .btn-checkout {
+    width: 100%;
+    padding: 14px;
+    font-size: 1.05rem;
+  }
+}
+
+/* 🔹 Pantallas táctiles grandes (Surface Pro, Zenbook Fold, Nest Hub, etc.) */
+@media (min-width: 1025px) and (max-width: 1400px) {
+  .checkout-container {
+    max-width: 900px;
+    margin: 4rem auto;
+    padding: 2.5rem;
+  }
+
+  .checkout-container h1 {
+    font-size: 2rem;
+  }
+
+  .btn-checkout {
+    width: 100%;
+    padding: 15px;
+    font-size: 1.1rem;
+  }
+}
+
+/* 🔹 Efecto hover/touch visible */
+.btn-checkout:hover,
+.btn-checkout:active {
+  background-color: #004080;
+  transform: scale(1.02);
+  transition: all 0.2s ease-in-out;
 }

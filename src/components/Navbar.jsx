@@ -43,30 +43,37 @@ export default function Navbar() {
           {user && (
             <>
               <Link to="/dashboard" className="nav-link" onClick={() => setMenuOpen(false)}>Dashboard</Link>
-              <button
-                onClick={() => { logout(); setMenuOpen(false); }}
-                className="btn-logout"
-              >
-                Cerrar sesión
-              </button>
             </>
           )}
 
           {/* SOLO visible en móviles */}
           <div className="navbar-mobile-extra">
             <span className="phone">📞 +598 123 456 789</span>
-            <button className="btn-reservas">Reservas</button>
+            {user && (
+              <button
+                onClick={() => { logout(); setMenuOpen(false); }}
+                className="btn-logout"
+              >
+                Cerrar sesión
+              </button>
+            )}
           </div>
         </nav>
 
         {/* DERECHA - solo visible en desktop */}
         <div className="navbar-right">
           <span className="phone">📞 +598 123 456 789</span>
-          <button className="btn-reservas">Reservas</button>
+          {user && (
+            <button
+              onClick={logout}
+              className="btn-logout"
+            >
+              Cerrar sesión
+            </button>
+          )}
         </div>
 
       </div>
     </header>
   );
 }
-

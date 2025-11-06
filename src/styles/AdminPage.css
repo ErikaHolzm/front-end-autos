@@ -1,0 +1,74 @@
+.dashboard-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f0f4f8, #d9e2ec);
+  color: #333;
+  text-align: center;
+  padding: 2rem;
+  box-sizing: border-box;
+}
+
+/* Contenedor interno: separado del header */
+.dashboard-content {
+  width: 100%;
+  max-width: 1200px;
+  padding-top: 8rem; /* más espacio desde el header */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* Títulos */
+.dashboard-content h1,
+.dashboard-content h2 {
+  color: #222;
+}
+
+.dashboard-content p {
+  font-size: 1rem;
+  color: #555;
+  margin-bottom: 0.5rem;
+}
+
+/* Lista de reservas */
+.reservas-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  margin-top: 2rem;
+  box-sizing: border-box;
+}
+
+/* Tarjeta de reserva compacta */
+.reserva-card {
+  flex: 1 1 250px;
+  max-width: 300px;
+  padding: 1rem;
+  border-radius: 8px;
+  background-color: #f9f9f9;
+  text-align: left;
+  box-sizing: border-box;
+  transition: transform 0.2s ease;
+}
+
+.reserva-card:hover {
+  transform: translateY(-3px);
+}
+
+/* Responsive para móviles */
+@media (max-width: 500px) {
+  .dashboard-content {
+    padding-top: 4rem; /* menos en móviles, pero sigue separando del header */
+  }
+
+  .reserva-card {
+    flex: 1 1 100%;
+    max-width: 100%;
+    padding: 0.8rem;
+  }
+}
