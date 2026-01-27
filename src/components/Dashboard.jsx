@@ -11,7 +11,7 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
-  // 🔴 Redirige si no hay usuario (logout)
+  //  Redirige si no hay usuario (logout)
   useEffect(() => {
     if (!user) {
       navigate("/login");
@@ -20,7 +20,7 @@ export default function Dashboard() {
     }
   }, [user, navigate]);
 
-  // 🔵 Cargar reservas cuando hay usuario
+  //  Cargar reservas cuando hay usuario
   useEffect(() => {
     const fetchReservas = async () => {
       try {
@@ -40,7 +40,7 @@ export default function Dashboard() {
     if (user && token) fetchReservas();
   }, [user, token]);
 
-  // 🚫 No renderizar si no hay usuario
+  //  No renderizar si no hay usuario
   if (!user) return null;
 
   return (

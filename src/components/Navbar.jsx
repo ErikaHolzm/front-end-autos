@@ -34,7 +34,7 @@ export default function Navbar() {
           <a href="#flota" className="nav-link" onClick={() => setMenuOpen(false)}>Nuestra Flota</a>
           <a href="#servicios" className="nav-link" onClick={() => setMenuOpen(false)}>Servicios</a>
           <a href="#testimonios" className="nav-link" onClick={() => setMenuOpen(false)}>Testimonios</a>
-          <a href="#contacto" className="nav-link" onClick={() => setMenuOpen(false)}>Contacto</a>
+          
 
           {!user && (
             <Link to="/login" className="nav-link" onClick={() => setMenuOpen(false)}>Login</Link>

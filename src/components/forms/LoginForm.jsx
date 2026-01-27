@@ -20,17 +20,17 @@ export default function LoginForm() {
       let res;
 
       if (isRegister) {
-        // 🟢 Registro
+        //  Registro
         res = await registerUsuario(nombre, email, password);
         alert("Usuario registrado correctamente. Ahora puedes iniciar sesión.");
         setIsRegister(false);
         return;
       } else {
-        // 🔵 Login
+        //  Login
         res = await loginUsuario(email, password);
             console.log("Usuario logueado:", res.data.usuario);
 
-        // ✅ Usamos la función global del contexto (guarda user y token en localStorage)
+        // Usamos la función global del contexto (guarda user y token en localStorage)
         login(res.data.usuario, res.data.token);
 
         // Redirección según el rol
