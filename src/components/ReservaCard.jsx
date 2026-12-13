@@ -3,55 +3,65 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faUserFriends, faSuitcaseRolling, faGear, faGasPump } from "@fortawesome/free-solid-svg-icons";
 import { Link } from "react-router-dom";
 
+// "15000.00" -> "15.000"
+const formatearPrecio = (precio) => Number(precio).toLocaleString("es-UY", { maximumFractionDigits: 0 });
 
-export default function ReservaCard({ id, marca, modelo, ano, precio, imagen, disponible, pasajeros, maletas, automatico, combustible }) {
-  const imagenDefault = "https://via.placeholder.com/200x120?text=Auto";
+// La base todavía no guarda pasajeros, maletas, transmisión ni combustible: si no llegan, se usan
+// los mismos valores que muestra la sección de la flota (antes el buscador mostraba "pasajeros" sin número).
+export default function ReservaCard({
+  id, marca, modelo, ano, precio, imagen, disponible,
+  pasajeros = 5, maletas = 3, automatico = true, combustible = "Híbrido",
+}) {
+  const estaDisponible = disponible !== 0;
 
   return (
     <article className="reserva-card">
-      <img 
-        src={imagen && imagen.trim() !== "" ? imagen : imagenDefault} 
-        alt={`Auto ${marca} ${modelo}`} 
-        loading="lazy" 
-      />
+      <div className="reserva-card__imagen">
+        {imagen && imagen.trim() !== "" ? (
+          <img src={imagen} alt={`Auto ${marca} ${modelo}`} loading="lazy" />
+        ) : (
+          <span className="reserva-card__sin-foto">Sin foto</span>
+        )}
+        {/* Es una etiqueta, no un botón: solo informa el estado del auto */}
+        <span className={`reserva-card__estado ${estaDisponible ? "is-disponible" : "is-no-disponible"}`}>
+          {estaDisponible ? "Disponible" : "No disponible"}
+        </span>
+      </div>
 
-      <h3>{marca} {modelo}</h3>
-      <p>Año: <time dateTime={ano}>{ano}</time></p>
-      <p>Precio: <span>${precio}</span></p>
+      <div className="reserva-card__cuerpo">
+        <header className="reserva-card__encabezado">
+          <h3>{marca} {modelo}</h3>
+          <time className="reserva-card__ano" dateTime={String(ano)}>{ano}</time>
+        </header>
 
-      {/* Características 2x2 */}
-      <ul className="caracteristicas">
-        <li className="caracteristica">
-          <FontAwesomeIcon icon={faUserFriends} title="Pasajeros" color="#555"/>
-          <span>{pasajeros} pasajeros</span>
-        </li>
-        <li className="caracteristica">
-          <FontAwesomeIcon icon={faSuitcaseRolling} title="Maletas" color="#555"/>
-          <span>{maletas} maletas</span>
-        </li>
-        <li className="caracteristica">
-          <FontAwesomeIcon icon={faGear} title="Transmisión" color="#555"/>
-          <span>{automatico ? "Automático" : "Manual"}</span>
-        </li>
-        <li className="caracteristica">
-          <FontAwesomeIcon icon={faGasPump} title="Combustible" color="#555"/>
-          <span>{combustible}</span>
-        </li>
-      </ul>
+        <ul className="caracteristicas">
+          <li className="caracteristica">
+            <FontAwesomeIcon icon={faUserFriends} title="Pasajeros" />
+            <span>{pasajeros} pasajeros</span>
+          </li>
+          <li className="caracteristica">
+            <FontAwesomeIcon icon={faSuitcaseRolling} title="Maletas" />
+            <span>{maletas} maletas</span>
+          </li>
+          <li className="caracteristica">
+            <FontAwesomeIcon icon={faGear} title="Transmisión" />
+            <span>{automatico ? "Automático" : "Manual"}</span>
+          </li>
+          <li className="caracteristica">
+            <FontAwesomeIcon icon={faGasPump} title="Combustible" />
+            <span>{combustible}</span>
+          </li>
+        </ul>
 
-      <button 
-        disabled={disponible === 0}
-        aria-disabled={disponible === 0}
-      >
-        {disponible === 0 ? "No disponible" : "Disponible"}
-      </button>
-
-        {/* Botón para ir a detalle */}
-      <Link to={`/auto/${id}`}>
-        <button>Ver Detalle</button>
-      </Link>
+        <footer className="reserva-card__pie">
+          <p className="reserva-card__precio">
+            <strong>${formatearPrecio(precio)}</strong> <span>/ día</span>
+          </p>
+          <Link to={`/auto/${id}`} className="reserva-card__boton">
+            Ver detalle
+          </Link>
+        </footer>
+      </div>
     </article>
   );
 }
-
-

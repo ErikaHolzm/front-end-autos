@@ -84,17 +84,6 @@
 .resultados-autos > * {
   min-width: 0;
 }
-/* Separación entre botones de la card */
-.reserva-card button {
-  margin-top: 10px;
-}
-
-/* Separación correcta cuando el botón está dentro de Link */
-.reserva-card a {
-  display: block;
-  margin-top: 10px;
-}
-
 /* Responsive */
 @media (max-width: 1024px) {
   .buscador-form {

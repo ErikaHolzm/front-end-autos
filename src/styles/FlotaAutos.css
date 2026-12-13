@@ -1,47 +1,53 @@
 .flota-section {
-  
-   justify-content: center;
-   margin-top: 2rem;
-   text-align: center;
-   
   display: flex;
   flex-direction: column;
-  overflow: hidden;
-}
- .flota-section h2 {
-  font-size: 3rem;       /* tamaño grande y visible */
-  font-weight: 700;        /* negrita */
-  text-align: center;      /* centrado */
-  margin-bottom: 1.5rem;   /* espacio abajo */
-  color: #222;             /* color del texto */
-  
-}
-.flota-section p {
- margin-bottom: 1.5rem;
-  
- font-size: 1.5rem;
-}
-.flota-container {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
   justify-content: center;
-  align-items: center;
-  padding: 0 10px;
-  box-sizing: border-box;
+  margin-top: 2rem;
+  text-align: center;
   overflow: hidden;
-   
-   padding-bottom: 2rem;
-  margin: 0;
+}
+
+.flota-section h2 {
+  font-size: 3rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 1rem;
+  color: #222;
+}
+
+/* Solo el subtítulo de la sección (antes la regla tomaba todos los párrafos, incluido el precio de las tarjetas) */
+#parrafo-flota {
+  margin: 0 auto 2.5rem;
+  padding: 0 1rem;
+  font-size: 1.3rem;
+  color: #555;
+}
+
+/* Grilla de tarjetas: tantas columnas como entren de al menos 300px (3 en una compu común, 1 en el celular) */
+.flota-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem 3rem;
+  box-sizing: border-box;
 }
 
 @media (max-width: 768px) {
-  .flota-container {
-    flex-direction: column;
-    align-items: center;
-  }
   .flota-section h2 {
-    font-size: 2rem;       /* más pequeño en móviles */
+    font-size: 2rem;
+  }
+
+  #parrafo-flota {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .flota-container {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 0 1rem 2rem;
   }
 }
-

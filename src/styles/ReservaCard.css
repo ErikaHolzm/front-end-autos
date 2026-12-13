@@ -1,106 +1,163 @@
-/* Contenedor de características */
-.reserva-card .caracteristicas {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 0.5rem;
-  margin: 0.5rem 0 1rem 0;
-  list-style: none; /* elimina viñetas */
-  padding: 0;
-  text-align: center;
-  font-size: 0.95rem;
-  color: #444;
+/* Tarjeta de un auto (sección "Nuestra Flota" y resultados del buscador).
+   El ancho lo decide la grilla que la contiene: la tarjeta ocupa toda su columna. */
+.reserva-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+  text-align: left;
+  box-sizing: border-box;
+  /* Tamaño de letra propio: la sección de la home donde se muestra usa 2rem y la tarjeta lo heredaba */
+  font-size: 1rem;
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
 }
 
-/* Cada característica */
-.reserva-card .caracteristica {
+.reserva-card:hover {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14);
+  transform: translateY(-4px);
+}
+
+/* Foto de borde a borde, siempre con la misma proporción */
+.reserva-card__imagen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #e9edf2;
+}
+
+.reserva-card__imagen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.reserva-card:hover .reserva-card__imagen img {
+  transform: scale(1.05);
+}
+
+.reserva-card__sin-foto {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.3rem;
+  color: #888;
 }
 
-/* Tarjeta individual del auto */
-.reserva-card {
-  min-height: 480px; /* en lugar de height fijo */
-  width: 400px;
+/* Etiqueta de estado sobre la foto */
+.reserva-card__estado {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+
+.reserva-card__estado.is-disponible {
+  color: #067647;
+}
+
+.reserva-card__estado.is-no-disponible {
+  color: #6b7280;
+}
+
+/* Contenido */
+.reserva-card__cuerpo {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  background-color: #fff;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-  padding-top: 1.5rem;
-  padding-bottom: 1rem;
-  overflow: hidden;
-  border-radius: 10px;
+  gap: 1.1rem;
+  flex: 1;
+  padding: 1.25rem 1.5rem 1.5rem;
 }
 
-
-/* Hover solo cambia sombra, no mueve toda la tarjeta */
-.reserva-card:hover {
-  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+.reserva-card__encabezado {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
 }
 
-/* Imagen con efecto zoom al pasar mouse */
-.reserva-card img {
-  width: 100%;
-  height: 220px;
- 
-  object-fit: cover;
-  margin-bottom: 1rem;
-  transition: transform 0.15s ease-in-out; /* animación suave */
-}
-
-.reserva-card:hover img {
-  transform: scale(1.05); /* imagen se agranda al hover */
-}
-
-/* Título centrado y más visible */
 .reserva-card h3 {
-  margin: 0 0 0.5rem 0;
-  font-size: 1.4rem;
-  font-weight: 600;
-  text-align: center;
-  color: #222;
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1f2937;
+  text-transform: capitalize; /* en la base las marcas están en minúscula */
 }
 
-/* Detalles del auto */
-.reserva-card p {
-  margin: 0.3rem 0;
-  text-align: center;
-  font-size: 1rem;
-  color: #555;
+.reserva-card__ano {
+  flex-shrink: 0;
+  font-size: 0.95rem;
+  color: #6b7280;
 }
 
-/* Botón al final, siempre abajo */
-.reserva-card button {
+/* Características en dos columnas */
+.reserva-card .caracteristicas {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.95rem;
+  color: #4b5563;
+}
+
+.reserva-card .caracteristica {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.reserva-card .caracteristica svg {
+  width: 1rem;
+  color: #003366;
+}
+
+/* Precio y botón, siempre al fondo de la tarjeta */
+.reserva-card__pie {
   margin-top: auto;
-  padding: 0.6rem 1.2rem;
-  border: none;
-  border-radius: 6px;
+  padding-top: 1rem;
+  border-top: 1px solid #eef0f3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.reserva-card__precio {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.reserva-card__precio strong {
+  font-size: 1.4rem;
+  color: #003366;
+}
+
+.reserva-card__boton {
+  padding: 0.65rem 1.2rem;
+  border-radius: 8px;
   background-color: #003366;
   color: #fff;
+  font-size: 0.95rem;
   font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.3s;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
 }
 
-.reserva-card button:disabled {
-  background-color: #aaa;
-  cursor: not-allowed;
-}
-
-.reserva-card button:hover:not(:disabled) {
+.reserva-card__boton:hover {
   background-color: #002244;
-}
-
-/* Responsivo */
-@media (max-width: 768px) {
-  .reserva-card {
-    width: 90%;
-    height: auto;
-  }
-  
-  .reserva-card img {
-    height: 200px;
-  }
 }
