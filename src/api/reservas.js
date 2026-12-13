@@ -1,10 +1,10 @@
 // src/api/reservas.js
-import axios from "axios";
+import api from "./axios";
 
 // 🔹 Obtener todas las reservas (para el admin)
 export const obtenerReservas = async (token) => {
   try {
-    const res = await axios.get("http://localhost:3000/api/reservas", {
+    const res = await api.get("/reservas/admin", {
       headers: {
         Authorization: `Bearer ${token}`,
       },

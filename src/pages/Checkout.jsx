@@ -1,6 +1,7 @@
 import React, { useState, useContext, useEffect } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
+import { API_URL } from "../api/axios";
 import { UserContext } from "../contexts/UserContext";
 import "../styles/Checkout.css";
 
@@ -19,7 +20,7 @@ export default function Checkout() {
 
   useEffect(() => {
     axios
-      .get(`http://localhost:5000/autos/${id}`)
+      .get(`${API_URL}/autos/${id}`)
       .then((res) => setAuto(res.data))
       .catch((err) => console.error(err));
   }, [id]);
@@ -30,7 +31,7 @@ export default function Checkout() {
 
     try {
       const res = await axios.post(
-        "http://localhost:5000/reservas",
+        `${API_URL}/reservas`,
         {
           auto_id: auto.id,
           nombre,

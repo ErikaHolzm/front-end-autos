@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { API_URL } from "../api/axios";
 import ReservaCard from "./ReservaCard";
 import "../styles/FlotaAutos.css"; // asegúrate de tener este archivo o el CSS en tu App.css
 
@@ -7,7 +8,7 @@ export default function FlotaAuto() {
   const [autos, setAutos] = useState([]);
 
   useEffect(() => {
-    axios.get("http://localhost:5000/autos")
+    axios.get(`${API_URL}/autos`)
       .then(response => {
         console.log("Autos recibidos:", response.data);
         setAutos(response.data);

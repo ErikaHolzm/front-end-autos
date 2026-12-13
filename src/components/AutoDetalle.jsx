@@ -1,6 +1,7 @@
 import React from "react";
 import { useParams, Link } from "react-router-dom";
 import axios from "axios";
+import { API_URL } from "../api/axios";
 import "../styles/AutoDetalle.css";
 
 export default function AutoDetalle() {
@@ -9,7 +10,7 @@ export default function AutoDetalle() {
 
   React.useEffect(() => {
     axios
-      .get(`http://localhost:5000/autos/${id}`)
+      .get(`${API_URL}/autos/${id}`)
       .then((res) => setAuto(res.data))
       .catch((err) => console.error(err));
   }, [id]);
