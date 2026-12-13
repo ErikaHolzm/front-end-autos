@@ -44,7 +44,9 @@
   box-sizing: border-box;
 }
 
-/* Tarjeta de reserva compacta */
+/* Ojo: esta regla NO es del panel de administración. Como todos los CSS se aplican en
+   toda la app, le da el tamaño a las tarjetas de autos de la flota (.reserva-card, ver
+   ReservaCard.css). Se deja igual que antes para no cambiar el diseño de la flota. */
 .reserva-card {
   flex: 1 1 250px;
   max-width: 300px;
@@ -60,6 +62,30 @@
   transform: translateY(-3px);
 }
 
+/* Tarjeta de reserva compacta del panel de administración.
+   Tiene nombre propio: antes usaba "reserva-card", la misma clase que las tarjetas
+   grandes de la flota (ReservaCard.css, con 480px de alto), y heredaba ese tamaño. */
+.admin-reserva-card {
+  flex: 1 1 250px;
+  max-width: 300px;
+  padding: 1rem 1.25rem;
+  border-radius: 12px;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  text-align: left;
+  box-sizing: border-box;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.admin-reserva-card p {
+  margin: 0.3rem 0;
+}
+
+.admin-reserva-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
 /* Responsive para móviles */
 @media (max-width: 500px) {
   .dashboard-content {
@@ -67,6 +93,12 @@
   }
 
   .reserva-card {
+    flex: 1 1 100%;
+    max-width: 100%;
+    padding: 0.8rem;
+  }
+
+  .admin-reserva-card {
     flex: 1 1 100%;
     max-width: 100%;
     padding: 0.8rem;

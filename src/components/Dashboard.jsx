@@ -4,6 +4,7 @@ import { UserContext } from "../contexts/UserContext";
 import api from "../api/axios";
 import { Helmet } from "react-helmet";
 import "../styles/Dashboard.css";
+import { formatearFecha } from "../utils/fechas";
 
 export default function Dashboard() {
   const { user, token } = useContext(UserContext);
@@ -64,7 +65,7 @@ export default function Dashboard() {
             {reservas.map((reserva) => (
               <div key={reserva.id_reserva} className="alquiler-card">
                 <p><strong>Auto:</strong> {reserva.marca} {reserva.modelo} ({reserva.ano})</p>
-                <p><strong>Fechas:</strong> {new Date(reserva.fecha_inicio).toLocaleDateString()} - {new Date(reserva.fecha_fin).toLocaleDateString()}</p>
+                <p><strong>Fechas:</strong> {formatearFecha(reserva.fecha_inicio)} - {formatearFecha(reserva.fecha_fin)}</p>
                 <p><strong>Precio por día:</strong> ${reserva.precio}</p>
               </div>
             ))}
