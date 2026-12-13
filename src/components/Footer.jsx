@@ -2,6 +2,7 @@ import React from "react";
 import "../styles/Footer.css"; // Asegurate que la ruta sea correcta
 import { FaFacebookF, FaInstagram } from "react-icons/fa";
 import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 
 export default function Footer() {
@@ -41,15 +42,15 @@ export default function Footer() {
         <nav className="footer-links" aria-label="Enlaces del sitio">
           <h3>Enlaces Rápidos</h3>
           <ul>
-            <li><a href="#inicio">Inicio</a></li>
-            <li><a href="#flota">Nuestra Flota</a></li>
-            <li><a href="#servicios">Servicios</a></li>
-            <li><a href="#testimonios">Testimonios</a></li>
-            <li><a href="#contacto">Contacto</a></li>
+            <li><Link to="/">Inicio</Link></li>
+            <li><Link to="/#flota">Nuestra Flota</Link></li>
+            <li><Link to="/#servicios">Servicios</Link></li>
+            <li><Link to="/#testimonios">Testimonios</Link></li>
+            <li><Link to="/#contacto">Contacto</Link></li>
           </ul>
         </nav>
 
-        <address className="footer-contacto">
+        <address id="contacto" className="footer-contacto">
           <h3>Contacto</h3>
           <p>
             <FaMapMarkerAlt className="contacto-icono" />

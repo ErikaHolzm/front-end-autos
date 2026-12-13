@@ -2,7 +2,7 @@ import "./../../styles/LoginForm.css";
 import { useState } from "react";
 import { useUser } from "../../contexts/UserContext";
 import { loginUsuario, registerUsuario } from "../../api/usuarios";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { Helmet } from "react-helmet";
 
 export default function LoginForm() {
@@ -12,6 +12,8 @@ export default function LoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const navigate = useNavigate();
+  // Si llegó desde "Reservar" sin sesión, después de entrar vuelve a esa reserva.
+  const destino = useLocation().state?.from;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -34,7 +36,9 @@ export default function LoginForm() {
         login(res.data.usuario, res.data.token);
 
         // Redirección según el rol
-        if (res.data.usuario.rol === "admin") {
+        if (destino) {
+          navigate(destino);
+        } else if (res.data.usuario.rol === "admin") {
           navigate("/admin");
         } else {
           navigate("/dashboard");

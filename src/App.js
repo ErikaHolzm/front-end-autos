@@ -1,5 +1,6 @@
 import { Routes, Route, Navigate } from "react-router-dom";
 import Navbar from "./components/Navbar";
+import ScrollManager from "./components/ScrollManager";
 import Footer from "./components/Footer";
 import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
@@ -14,6 +15,7 @@ function App() {
 
   return (
     <>
+      <ScrollManager />
       <Navbar />
 
       <Routes>

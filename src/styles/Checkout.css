@@ -166,3 +166,27 @@
   transform: scale(1.02);
   transition: all 0.2s ease-in-out;
 }
+
+/* Aviso cuando se quiere reservar sin haber iniciado sesión */
+.checkout-login-requerido {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  padding: 2rem;
+  max-width: 520px;
+  width: 100%;
+  text-align: center;
+}
+
+.checkout-login-requerido h1 {
+  font-size: 1.8rem;
+  margin: 0 0 1rem;
+  color: #003366;
+  text-transform: capitalize;
+}
+
+.checkout-login-requerido p {
+  margin: 0 0 1.5rem;
+  color: #555;
+  line-height: 1.5;
+}

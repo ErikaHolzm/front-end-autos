@@ -1,5 +1,5 @@
 import React, { useState, useContext, useEffect } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import axios from "axios";
 import { API_URL } from "../api/axios";
 import { UserContext } from "../contexts/UserContext";
@@ -46,11 +46,28 @@ export default function Checkout() {
       setMensaje(res.data.msg);
     } catch (error) {
       console.error(error);
-      setMensaje("Error al procesar la reserva");
+      // Si el servidor explica el motivo ("El auto ya está reservado en esas fechas"), se muestra ese.
+      setMensaje(error.response?.data?.error || "Error al procesar la reserva");
     }
   };
 
   if (!auto) return <p className="cargando">Cargando auto...</p>;
+
+  // Buscar y ver autos no pide cuenta; reservar sí. Se avisa antes de llenar el formulario
+  // (antes se llenaba todo y al final decía "Error al procesar la reserva").
+  if (!token) {
+    return (
+      <div className="checkout-fondo">
+        <div className="checkout-login-requerido">
+          <h1>Reservar {auto.marca} {auto.modelo}</h1>
+          <p>Para reservar necesitas iniciar sesión. Si todavía no tienes cuenta, puedes crearla en un minuto.</p>
+          <Link to="/login" state={{ from: `/checkout/${id}` }} className="btn-reservar2">
+            Iniciar sesión o registrarme
+          </Link>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="checkout-fondo">

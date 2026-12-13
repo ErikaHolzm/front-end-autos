@@ -30,10 +30,11 @@ export default function Navbar() {
 
         {/* CENTRO */}
         <nav className={`navbar-center ${menuOpen ? "show" : ""}`}>
-          <a href="/" className="nav-link" onClick={() => setMenuOpen(false)}>Inicio</a>
-          <a href="#flota" className="nav-link" onClick={() => setMenuOpen(false)}>Nuestra Flota</a>
-          <a href="#servicios" className="nav-link" onClick={() => setMenuOpen(false)}>Servicios</a>
-          <a href="#testimonios" className="nav-link" onClick={() => setMenuOpen(false)}>Testimonios</a>
+          {/* "/#seccion": funcionan desde cualquier página (ScrollManager baja hasta la sección) */}
+          <Link to="/" className="nav-link" onClick={() => setMenuOpen(false)}>Inicio</Link>
+          <Link to="/#flota" className="nav-link" onClick={() => setMenuOpen(false)}>Nuestra Flota</Link>
+          <Link to="/#servicios" className="nav-link" onClick={() => setMenuOpen(false)}>Servicios</Link>
+          <Link to="/#testimonios" className="nav-link" onClick={() => setMenuOpen(false)}>Testimonios</Link>
           
 
           {!user && (
